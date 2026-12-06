@@ -35,14 +35,16 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+
 export default app;
 
 if (require.main === module) {
-  const server = app.listen(Number(PORT), "127.0.0.1", () => {
-    console.log(`WorkSphere API running at http://127.0.0.1:${PORT}`);
+  const server = app.listen(Number(PORT), "0.0.0.0", () => {
+    console.log(`WorkSphere API running on port ${PORT}`);
   });
 
   server.on("error", (error) => {
     console.error("Server startup error:", error);
   });
 }
+
